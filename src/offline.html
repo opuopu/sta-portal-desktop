@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'" />
+    <title>STA PORTAL</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #f3f6f0;
+        font-family: Poppins, 'Segoe UI', sans-serif;
+        color: #1c2a17;
+      }
+      main {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        text-align: center;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+        color: #5b6b55;
+        max-width: 440px;
+        line-height: 1.5;
+      }
+      button {
+        margin-top: 6px;
+        background: #2f7a23;
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 11px 26px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      small {
+        color: #5b6b55;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg aria-hidden width="57" height="39" viewBox="0 0 38 26">
+        <circle cx="13" cy="13" r="12" fill="#7cc56b" />
+        <circle cx="25" cy="13" r="12" fill="#e8a33d" />
+        <path d="M19 2.6a12 12 0 0 1 0 20.8 12 12 0 0 1 0-20.8z" fill="#ffffff" />
+      </svg>
+      <h1>STA PORTAL cannot be reached</h1>
+      <p>Check the internet connection. The portal opens again by itself as soon as it can be reached.</p>
+      <button id="retry" type="button">Try again</button>
+      <small id="next"></small>
+    </main>
+    <script>
+      const to = new URLSearchParams(location.search).get('to') || 'https://portal.sparktech.agency';
+      const go = () => location.replace(to);
+      document.getElementById('retry').addEventListener('click', go);
+      let left = 15;
+      const next = document.getElementById('next');
+      setInterval(() => {
+        left -= 1;
+        if (left <= 0) go();
+        else next.textContent = 'Trying again in ' + left + ' s';
+      }, 1000);
+      window.addEventListener('online', go);
+    </script>
+  </body>
+</html>
