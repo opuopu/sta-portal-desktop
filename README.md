@@ -21,7 +21,9 @@ What the program adds:
 | Install | `npm install`, then `node node_modules/electron/install.js` (install scripts are off on this PC) |
 | Run from source | `npm start` (set `STA_PORTAL_URL` to open another address) |
 | Build the installer | `npm run dist`, output `dist/STA-PORTAL-Setup-<version>.exe` |
-| Release an update | raise `version` in package.json, set `GH_TOKEN`, `npm run release` |
+| Release an update | raise `version` in package.json, `npm run dist`, then `gh release create vX.Y.Z` with the exe, its blockmap, latest.yml and a copy of the exe named `STA-PORTAL-Setup.exe` |
 
 Icons: `build/make-icons.mjs` draws `build/icon.png` and the tray icons from the portal logo (run it with Playwright).
 The installer is not code-signed, so Windows shows "Windows protected your PC" once: More info, then Run anyway.
+
+Direct download for staff (always the newest release): https://github.com/opuopu/sta-portal-desktop/releases/latest/download/STA-PORTAL-Setup.exe
